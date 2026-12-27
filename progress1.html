@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REAN TRACKER — Progress</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    header {
+      background: #21304f;
+      padding: 14px 20px 18px;
+      text-align: center;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active { color: #ffffff; font-weight: 700; }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    h1 { margin: 0 0 6px; text-align: center; font-size: 32px; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 28px; font-size: 14px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; }
+    .val { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    button {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 90px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #0f172a;
+      color: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    th { color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+    .empty { text-align: center; padding: 28px 12px; color: #94a3b8; }
+    .cta {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="kid.jpg" alt="Logo" class="logo" />
+    <nav>
+      <a href="index1.html">Home</a>
+      <a href="about1.html">About</a>
+      <a href="tracker1.html">Tracking now</a>
+      <a href="progress1.html" class="active">Progress</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Your Study Progress</h1>
+    <p class="sub">Saved locally in this browser — syncs live across tabs.</p>
+
+    <div class="stats">
+      <div class="card"><div class="label">Today</div><div class="val" id="stat-today">0s</div></div>
+      <div class="card"><div class="label">This Week</div><div class="val" id="stat-week">0s</div></div>
+      <div class="card"><div class="label">Total Time</div><div class="val" id="stat-total">0s</div></div>
+      <div class="card"><div class="label">Current Streak</div><div class="val" id="stat-streak">0 days</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="row" style="margin:0;">
+        <div>
+          <strong>Daily Goal:</strong> <span id="goal-label">0s / 120m (0%)</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="goal-input" type="number" min="5" value="120" />
+          <button id="goal-save" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <strong>Session History</strong>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-export" type="button">Export CSV</button>
+          <button id="btn-clear" type="button">Clear All</button>
+        </div>
+      </div>
+      <div id="history-wrap"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "rean_tracker_sessions_v1";
+      const GOAL_KEY = "rean_tracker_goal_min_v1";
+
+      function fmtDur(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        if (h > 0) return `${h}h ${m}m`;
+        if (m > 0) return `${m}m ${s}s`;
+        return `${s}s`;
+      }
+
+      function getSessions() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (_) { return []; }
+      }
+
+      function render() {
+        const sessions = getSessions();
+        const today = new Date().toISOString().slice(0, 10);
+        const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+
+        let todaySec = 0, weekSec = 0, totalSec = 0;
+        const dates = new Set();
+        for (const item of sessions) {
+          const d = Number(item.durationSeconds || 0);
+          totalSec += d;
+          if (item.date === today) todaySec += d;
+          if (item.date >= weekAgo) weekSec += d;
+          if (item.date) dates.add(item.date);
+        }
+
+        let streak = 0;
+        const cursor = new Date();
+        while (dates.has(cursor.toISOString().slice(0, 10))) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+
+        const goalMin = Math.max(5, Number(localStorage.getItem(GOAL_KEY) || 120));
+        document.getElementById("goal-input").value = goalMin;
+        const pct = Math.min(100, Math.round((todaySec / (goalMin * 60)) * 100));
+
+        document.getElementById("stat-today").textContent = fmtDur(todaySec);
+        document.getElementById("stat-week").textContent = fmtDur(weekSec);
+        document.getElementById("stat-total").textContent = fmtDur(totalSec);
+        document.getElementById("stat-streak").textContent = `${streak} day${streak === 1 ? "" : "s"}`;
+        document.getElementById("goal-label").textContent = `${fmtDur(todaySec)} / ${goalMin}m (${pct}%)`;
+
+        const wrap = document.getElementById("history-wrap");
+        if (!sessions.length) {
+          wrap.innerHTML = `<div class="empty">You haven't had any progress yet — start right now!<br><a class="cta" href="tracker1.html">Start Right Now</a></div>`;
+          return;
+        }
+
+        const rows = sessions.map((s) => `
+          <tr>
+            <td>${s.date || ""}</td>
+            <td>${s.subject || "General Study"}</td>
+            <td>${s.vibe || "Quiet"}</td>
+            <td>${fmtDur(s.durationSeconds || 0)}</td>
+          </tr>
+        `).join("");
+        wrap.innerHTML = `<table><thead><tr><th>Date</th><th>Subject</th><th>Vibe</th><th>Duration</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      document.getElementById("goal-save").addEventListener("click", () => {
+        const val = Math.max(5, Number(document.getElementById("goal-input").value || 120));
+        localStorage.setItem(GOAL_KEY, String(val));
+        render();
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        render();
+      });
+
+      document.getElementById("btn-export").addEventListener("click", () => {
+        const sessions = getSessions();
+        const csv = ["date,subject,vibe,durationSeconds"]
+          .concat(sessions.map((s) => `"${s.date || ""}","${(s.subject || "").replace(/"/g, '""')}","${(s.vibe || "").replace(/"/g, '""')}",${Number(s.durationSeconds || 0)}`))
+          .join("\n");
+        const blob = new Blob([csv], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rean-tracker-sessions.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      window.addEventListener("storage", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

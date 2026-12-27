@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REAN TRACKER — Home</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #eaebe6;
+      color: #21304f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVY HEADER */
+    header {
+      background-color: #21304f;
+      padding: 18px 20px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .side-img {
+      width: 30%;
+      max-width: 320px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .center-content {
+      flex: 1;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700;
+      margin: 0 0 28px;
+      line-height: 1.2;
+    }
+    p {
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 700;
+      margin: 0 0 36px;
+      line-height: 1.3;
+    }
+    .start-btn {
+      display: inline-block;
+      background-color: #21304f;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .start-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+      .side-img {
+        width: 80%;
+        max-width: 280px;
+      }
+      nav {
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="kid.jpg" alt="Logo" class="logo" />
+    <nav>
+      <a href="index1.html" class="active">Home</a>
+      <a href="about1.html">About</a>
+      <a href="tracker1.html">Tracking now</a>
+      <a href="progress1.html">Progress</a>
+    </nav>
+  </header>
+
+  <main>
+    <img src="cat.jpg" alt="Cat meme" class="side-img" />
+
+    <div class="center-content">
+      <h1>Lose motivation to study?</h1>
+      <p>We will help you to count your study hour here!</p>
+      <a href="tracker1.html" class="start-btn">START HERE</a>
+    </div>
+
+    <img src="gta.jpg" alt="Studying character" class="side-img" />
+  </main>
+
+</body>
+</html>

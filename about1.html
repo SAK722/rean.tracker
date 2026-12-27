@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REAN TRACKER — About</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #eaebe6;
+      color: #21304f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #21304f;
+      padding: 18px 20px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .copy {
+      max-width: 560px;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 48px);
+      margin: 0 0 20px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+    .accent {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    .lockin-img {
+      width: 320px;
+      max-width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    @media (max-width: 768px) {
+      main { flex-direction: column; }
+      nav { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="kid.jpg" alt="Logo" class="logo" />
+    <nav>
+      <a href="index1.html">Home</a>
+      <a href="about1.html" class="active">About</a>
+      <a href="tracker1.html">Tracking now</a>
+      <a href="progress1.html">Progress</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="copy">
+      <h1>Journey to the TOP</h1>
+      <p>Studying alone gets boring fast, and keeping track of your hours shouldn't feel like a chore.</p>
+      <p><span class="accent">REAN TRACKER</span> is built to help you actually lock in.</p>
+      <p>Whether you're grinding for exams, learning a new skill, or just trying to stay consistent one session at a time, press start and start climbing.</p>
+    </div>
+    <img src="lockin.jpg" alt="Time to lock in" class="lockin-img" />
+  </main>
+</body>
+</html>
